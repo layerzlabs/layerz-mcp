@@ -6,11 +6,11 @@ The package is the plugin of this repo repackaged for Microsoft 365 Copilot: the
 
 | File | Role |
 |---|---|
-| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server version (checked by the version-check workflow). `referenceId` = the production OAuth client registration below |
+| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server version (checked by the version-check workflow). `referenceId` is a placeholder filled at build time with the production OAuth client registration ID below (kept out of the repository: a long opaque string reads as a credential to directory scanners) |
 | `color.png` | 192 x 192, full colour |
 | `outline.png` | 32 x 32, white on transparent |
 | `layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). It sits at the package root: the Developer Portal validator does not resolve a subfolder path. Regenerate it at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
-| `screenshots/` | Layerz answering in Copilot Chat (store listing images) |
+| `screenshots/` | Layerz answering in Copilot Chat (store listing images, PNG) |
 
 ## Building the package
 
@@ -19,7 +19,8 @@ The skills are copied from `plugins/layerz/skills` (one home for them). No scrip
 ```bash
 v=$(python3 -c 'import json;print(json.load(open("microsoft/manifest.json"))["version"])')
 rm -rf dist/m365 && mkdir -p dist/m365/skills
-cp microsoft/manifest.json microsoft/color.png microsoft/outline.png microsoft/layerz-tools.json dist/m365/
+cp microsoft/color.png microsoft/outline.png microsoft/layerz-tools.json dist/m365/
+OAUTH_REFERENCE_ID="<registration ID>" python3 -c 'import os,sys;sys.stdout.write(open("microsoft/manifest.json").read().replace("${{OAUTH_REFERENCE_ID}}",os.environ["OAUTH_REFERENCE_ID"]))' > dist/m365/manifest.json
 cp -R plugins/layerz/skills/. dist/m365/skills/
 (cd dist/m365 && zip -qrD "../layerz-m365-$v.zip" .)
 ```
@@ -43,7 +44,7 @@ The client ID and secret come from Layerz: `scripts/oauth/manage-client.ts creat
 | Refresh endpoint | `https://layerz.cc/oauth/token` |
 | Scope | `models:read models:write` |
 
-The generated "OAuth client registration ID" is the `referenceId` of `manifest.json` and the "OAuth reference ID" asked by Partner Center. Production registration: created 02/12/2026, client `lzc_c4ff77fa…` (secret rotated 02/12/2026 20:38 UTC: a new secret means pasting it again here and saving).
+The generated "OAuth client registration ID" (Developer Portal > Tools > OAuth client registration > Layerz (Partner Center)) replaces the `${{OAUTH_REFERENCE_ID}}` placeholder of `manifest.json` at build time and the "OAuth reference ID" asked by Partner Center. Production registration: created 02/12/2026, client `lzc_c4ff77fa…` (secret rotated 02/12/2026 20:38 UTC: a new secret means pasting it again here and saving).
 
 ## Partner Center offer (Marketplace offers > Microsoft 365 and Copilot > New offer)
 

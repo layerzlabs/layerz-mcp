@@ -52,7 +52,7 @@
           },
           "authorization": {
             "type": "OAuthPluginVault",
-            "referenceId": "MzliMWVlYWUtYTYyMS00MTIzLWFjYTEtZjQ4OGI2ODg0NzM5IyNhN2YzNTNkZS1iM2U1LTQyMTgtOTI0ZC1jMmM1ZWZiNmYwYWE="
+            "referenceId": "${{OAUTH_REFERENCE_ID}}"
           }
         }
       }
