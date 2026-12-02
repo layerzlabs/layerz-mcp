@@ -32,7 +32,7 @@ jobs:
             import { readFileSync, readdirSync } from 'node:fs';
 
             const NAME = 'io.github.layerzlabs/layerz';
-            const MANIFESTS = ['plugin.json', 'plugins/layerz/.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'lhm.plugin.json'];
+            const MANIFESTS = ['plugin.json', 'plugins/layerz/.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'lhm.plugin.json', 'microsoft/manifest.json'];
             const MCP_FILES = ['mcp.json', 'plugins/layerz/.mcp.json', '.cursor-plugin/mcp.json'];
             // MCP entries that must carry no header: OpenAI rejects them, and Anthropic's
             // directory holds a plugin whose MCP entry sends one ("uses a credential").

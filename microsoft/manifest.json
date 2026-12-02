@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
   "manifestVersion": "1.28",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "id": "c3447dd9-f90a-4f78-8c90-fb7fa814688b",
   "developer": {
     "name": "Layerz",
@@ -52,7 +52,7 @@
           },
           "authorization": {
             "type": "OAuthPluginVault",
-            "referenceId": "${{OAUTH_REFERENCE_ID}}"
+            "referenceId": "MzliMWVlYWUtYTYyMS00MTIzLWFjYTEtZjQ4OGI2ODg0NzM5IyNhN2YzNTNkZS1iM2U1LTQyMTgtOTI0ZC1jMmM1ZWZiNmYwYWE="
           }
         }
       }
