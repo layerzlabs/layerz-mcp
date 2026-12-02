@@ -5,7 +5,7 @@
 Layerz is a structured spreadsheet for financial models, ready for AI. This repository is its **plugin**: the hosted MCP server plus five skills that teach an agent how to drive it (first session, business plan, monthly close, scenarios and cash, review and fix). Claude, ChatGPT, Codex, Cursor or any MCP client works on the model structure itself, not on loose cells, so formulas hold when the agent changes an assumption and the model is still there next session.
 
 - **Endpoint:** `https://layerz.cc/mcp` (streamable HTTP)
-- **Auth:** OAuth 2.1 with PKCE and dynamic client registration, or a Layerz API key
+- **Auth:** OAuth 2.1 with PKCE and dynamic client registration (public or confidential clients), or a Layerz API key
 - **Docs:** [layerz.cc/for-agents](https://layerz.cc/for-agents) · [llms.txt](https://layerz.cc/llms.txt)
 - **Registry:** `io.github.layerzlabs/layerz` on the [official MCP Registry](https://registry.modelcontextprotocol.io)
 
@@ -31,12 +31,13 @@ Where a plugin can be installed, install the plugin: it is the same server with 
 | Claude Code | In a session: `/plugin install layerz --marketplace layerzlabs/layerz-mcp`. From the shell: `claude plugin marketplace add layerzlabs/layerz-mcp` then `claude plugin install layerz`. If you had added the server by hand, `claude mcp remove layerz` so the tools are not listed twice. A plugin added on claude.ai also reaches Claude Code as a synced plugin. |
 | ChatGPT and Codex | [layerz.cc/chatgpt](https://layerz.cc/chatgpt) opens the Layerz plugin in the directory; the skills ship with it. From Codex CLI: `codex plugin marketplace add layerzlabs/layerz-mcp`. |
 | Cursor and Grok Bot | Install **Layerz** from the Cursor Marketplace (shared with Grok Bot). The plugin carries the server, so the deeplink below is not needed. |
+| Microsoft 365 Copilot | Listing in review on the Microsoft Marketplace. Meanwhile a tenant admin can deploy the package built from [`microsoft/`](microsoft/LISTING.md) (Microsoft 365 admin center → Agents → Add an agent); each user then turns Layerz on in Copilot Chat's sources and signs in. Copilot Chat only for now: Copilot in Excel does not call agent connectors. |
 
 Sign in to Layerz the first time a tool is called. Free for one person working alone.
 
 ### Server only (any MCP client)
 
-Every client below speaks to the same server at `https://layerz.cc/mcp` (streamable HTTP, OAuth 2.1 with PKCE and dynamic client registration, or a Layerz API key as a bearer token). It gets the tools, the conventions and the modeling guide, not the skills.
+Every client below speaks to the same server at `https://layerz.cc/mcp` (streamable HTTP, OAuth 2.1 with PKCE and dynamic client registration (public or confidential clients), or a Layerz API key as a bearer token). It gets the tools, the conventions and the modeling guide, not the skills.
 
 **Cursor, without the plugin**
 
@@ -160,7 +161,7 @@ Free for one person working alone: unlimited models, MCP and REST API, Excel and
 
 ## Versioning
 
-One version, the server's. The number published to the [official MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.layerzlabs/layerz`, from the `server.json` of the Layerz code repo) is the only version; `plugin.json`, `plugins/layerz/.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `lhm.plugin.json`, the `X-Layerz-Client` header of the Cursor MCP entry (the Agent Plugins `mcp.json` read by ChatGPT and Codex and the Claude plugin's `.mcp.json` carry none: OpenAI rejects server headers, and Anthropic's directory holds a plugin whose MCP entry sends one) and the `layerz_version` of every skill mirror it, never one of their own. The Claude plugin lives in `plugins/layerz/` (the folder Anthropic's directory scans), with its own copy of `skills/`, which the workflow checks is identical to the root copy. A change to this repository alone (a skill reworded, a tool declared) ships under the current version. The `version check` workflow (`.github/workflows/version-check.yml`, on every push and weekly) fails when they disagree or run behind the registry, and only warns when a publish is pending.
+One version, the server's. The number published to the [official MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.layerzlabs/layerz`, from the `server.json` of the Layerz code repo) is the only version; `plugin.json`, `plugins/layerz/.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `lhm.plugin.json`, `microsoft/manifest.json`, the `X-Layerz-Client` header of the Cursor MCP entry (the Agent Plugins `mcp.json` read by ChatGPT and Codex and the Claude plugin's `.mcp.json` carry none: OpenAI rejects server headers, and Anthropic's directory holds a plugin whose MCP entry sends one) and the `layerz_version` of every skill mirror it, never one of their own. The Claude plugin lives in `plugins/layerz/` (the folder Anthropic's directory scans), with its own copy of `skills/`, which the workflow checks is identical to the root copy. A change to this repository alone (a skill reworded, a tool declared) ships under the current version. The `version check` workflow (`.github/workflows/version-check.yml`, on every push and weekly) fails when they disagree or run behind the registry, and only warns when a publish is pending.
 
 ## Support
 
