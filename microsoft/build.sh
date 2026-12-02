@@ -15,8 +15,8 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
 cp microsoft/color.png microsoft/outline.png "$stage/"
-mkdir -p "$stage/tools" "$stage/skills"
-cp microsoft/tools/layerz-tools.json "$stage/tools/"
+mkdir -p "$stage/skills"
+cp microsoft/tools/layerz-tools.json "$stage/"
 cp -R plugins/layerz/skills/. "$stage/skills/"
 python3 - "$stage" "$OAUTH_REFERENCE_ID" <<'PY'
 import json, sys
@@ -29,5 +29,5 @@ PY
 mkdir -p dist
 out="dist/layerz-m365-${version}.zip"
 rm -f "$out"
-(cd "$stage" && zip -qr "$OLDPWD/$out" .)
+(cd "$stage" && zip -qrD "$OLDPWD/$out" .)
 echo "$out"

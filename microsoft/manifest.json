@@ -48,7 +48,7 @@
         "remoteMcpServer": {
           "mcpServerUrl": "https://layerz.cc/mcp",
           "mcpToolDescription": {
-            "file": "./tools/layerz-tools.json"
+            "file": "layerz-tools.json"
           },
           "authorization": {
             "type": "OAuthPluginVault",

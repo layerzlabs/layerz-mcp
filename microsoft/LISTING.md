@@ -9,7 +9,7 @@ The package is the plugin of this repo repackaged for Microsoft 365 Copilot: the
 | `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). `referenceId` is filled at build time |
 | `color.png` | 192 x 192, full colour |
 | `outline.png` | 32 x 32, white on transparent |
-| `tools/layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). Regenerate at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
+| `tools/layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). Packaged at the zip root: the validator does not resolve a subfolder path Regenerate at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
 | `build.sh` | `OAUTH_REFERENCE_ID=… microsoft/build.sh` → `dist/layerz-m365-<version>.zip` |
 
 ## OAuth registration (Teams Developer Portal > Tools > OAuth client registration)
@@ -67,6 +67,6 @@ The generated "OAuth client registration ID" is the `OAUTH_REFERENCE_ID` of the 
 
 1. #1349 (confidential OAuth clients) live in production.
 2. A production static client and its Developer Portal registration ("Any Microsoft 365 organization").
-3. An end-to-end test in the `layerz.onmicrosoft.com` tenant (custom connector, then the package uploaded as a custom app): `layerz_list_models` in Copilot Chat, then in Copilot in Excel.
+3. An end-to-end test in the `layerz.onmicrosoft.com` tenant: package uploaded in the Microsoft 365 admin center (Agents > Add an agent; the Teams admin center upload was greyed out), signed in, `layerz_list_models` answered in Copilot Chat on production (02/12/2026). Copilot in Excel's edit mode does not call agent connectors: no request reached the server, so Excel is not claimed in the listing.
 4. The reviewer test account with sample data.
-5. Screenshots of Layerz answering in Copilot Chat and in Excel (from step 3).
+5. Screenshots of Layerz answering in Copilot Chat (`screenshots/copilot-chat-list-models-prod.jpg`).
