@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "1.0.0",
+  "id": "c3447dd9-f90a-4f78-8c90-fb7fa814688b",
+  "developer": {
+    "name": "Layerz",
+    "websiteUrl": "https://layerz.cc",
+    "privacyUrl": "https://layerz.cc/privacy",
+    "termsOfUseUrl": "https://layerz.cc/terms"
+  },
+  "name": {
+    "short": "Layerz",
+    "full": "Layerz: financial models"
+  },
+  "description": {
+    "short": "Build, edit and export financial models: budgets, forecasts, business plans.",
+    "full": "Layerz is a structured spreadsheet for financial models, built to be driven by an AI assistant. Every line is a named variable with its formula, timeline and dependencies, so Copilot can change an assumption and every downstream figure recomputes. List and read your models, build one from a description or a template, update assumptions and formulas, compare scenarios, review version history, import actuals, and export a clean .xlsx with live formulas. Layerz does not move money or give investment advice; it only reads and edits the models of the signed-in Layerz account."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#000000",
+  "agentSkills": [
+    {
+      "folder": "./skills/business-plan"
+    },
+    {
+      "folder": "./skills/monthly-close"
+    },
+    {
+      "folder": "./skills/review-and-fix"
+    },
+    {
+      "folder": "./skills/scenarios-and-cash"
+    },
+    {
+      "folder": "./skills/start"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "layerz-mcp",
+      "displayName": "Layerz",
+      "description": "Financial models: items, formulas, scenarios, versions, Excel export.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://layerz.cc/mcp",
+          "mcpToolDescription": {
+            "file": "./tools/layerz-tools.json"
+          },
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "${{OAUTH_REFERENCE_ID}}"
+          }
+        }
+      }
+    }
+  ]
+}
