@@ -74,8 +74,8 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
    Expected: Copilot calls `layerz_list_models` and answers with the models of the signed-in account (name, workspace, last edit), most recent first.
 2. **"Build a 3-year SaaS business plan in Layerz: 50 customers at 200 EUR a month, 5% monthly growth, 3 hires in year 1."**
    Expected: Copilot reads the workspace conventions, builds the model in one pass (`layerz_build_from_blueprint`), then returns the link to the model and the year-1 revenue, EBITDA and cash.
-3. **"In my business plan, raise the monthly growth to 7% and tell me how year-2 revenue changes."**
-   Expected: Copilot updates the assumption (`layerz_patch`, after confirmation since it is a write tool), reads the recomputed figures (`layerz_read`) and gives year-2 revenue before and after.
+3. **"In my SaaS business plan, make subscribers grow 7% a month and tell me how year-2 revenue changes."**
+   Expected: Copilot asks to confirm the write, updates the subscriber series (`layerz_patch`), reads the recomputed figures (`layerz_read`) and gives year-2 revenue before and after.
 4. **"Export the business plan to Excel."**
    Expected: Copilot calls `layerz_export` and returns a download link to an .xlsx with live formulas.
 
@@ -83,7 +83,7 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
 
 Installation: add the Layerz agent, then in Copilot Chat select Layerz in the sources and choose Connect. The Layerz sign-in page opens: choose "Continue with e-mail", enter the test account address and the six-character code given below (the code is fixed for this account, no mailbox needed), then select Authorize.
 
-What to try: "List my Layerz models." returns three sample models (a SaaS business plan, a SaaS budget and forecast, a monthly close). "In my SaaS business plan, raise the monthly growth and tell me how year-2 revenue changes." asks to confirm the write, then answers with the figures before and after. "Export the SaaS business plan to Excel." returns a download link.
+What to try: "List my Layerz models." returns three sample models (a SaaS business plan, a SaaS budget and forecast, a monthly close). "In my SaaS business plan, make subscribers grow 7% a month and tell me how year-2 revenue changes." asks to confirm the write, updates the subscriber series, then answers with year-2 revenue before and after. "Export the SaaS business plan to Excel." returns a download link.
 
 Authentication: OAuth 2.0 authorization code with PKCE (S256), confidential client (secret sent in the request body), refresh tokens rotated (90 days), access tokens valid 15 minutes.
 
