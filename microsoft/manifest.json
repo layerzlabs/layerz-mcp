@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
   "manifestVersion": "1.28",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "id": "c3447dd9-f90a-4f78-8c90-fb7fa814688b",
   "developer": {
     "name": "Layerz",
@@ -15,7 +15,7 @@
   },
   "description": {
     "short": "Build, edit and export financial models: budgets, forecasts, business plans.",
-    "full": "Layerz is a structured spreadsheet for financial models, built to be driven by an AI assistant. Every line is a named variable with its formula, timeline and dependencies, so Copilot can change an assumption and every downstream figure recomputes. List and read your models, build one from a description or a template, update assumptions and formulas, compare scenarios, review version history, import actuals, and export a clean .xlsx with live formulas. Layerz does not move money or give investment advice; it only reads and edits the models of the signed-in Layerz account."
+    "full": "Layerz is a structured spreadsheet for financial models, built to be driven by an AI assistant. Every line is a named variable with its formula, timeline and dependencies, so Microsoft 365 Copilot can change an assumption and every downstream figure recomputes. With Layerz, Copilot can list and read your models, build one from a description or a template, update assumptions and formulas, compare scenarios, review version history, import actuals, and export a clean .xlsx with live formulas. Layerz does not move money or give investment advice; it only reads and edits the models of the signed-in Layerz account.\n\nSign up (free): https://layerz.cc/login\nGet started: https://layerz.cc/docs/get-started/quickstart-mcp\nHelp and documentation: https://layerz.cc/docs\nContact support: https://layerz.cc/support or contact@layerz.cc"
   },
   "icons": {
     "color": "color.png",

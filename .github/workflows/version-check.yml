@@ -32,7 +32,10 @@ jobs:
             import { readFileSync, readdirSync } from 'node:fs';
 
             const NAME = 'io.github.layerzlabs/layerz';
-            const MANIFESTS = ['plugin.json', 'plugins/layerz/.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'lhm.plugin.json', 'microsoft/manifest.json'];
+            const MANIFESTS = ['plugin.json', 'plugins/layerz/.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'lhm.plugin.json'];
+            // Microsoft asks for a new version at every resubmission of the same package:
+            // its manifest mirrors the server's MAJOR.MINOR and may run ahead on the patch.
+            const MICROSOFT = 'microsoft/manifest.json';
             const MCP_FILES = ['mcp.json', 'plugins/layerz/.mcp.json', '.cursor-plugin/mcp.json'];
             // MCP entries that must carry no header: OpenAI rejects them, and Anthropic's
             // directory holds a plugin whose MCP entry sends one ("uses a credential").
@@ -87,6 +90,14 @@ jobs:
               process.exit(1);
             }
             const [mirrored] = versions;
+            const microsoft = json(MICROSOFT).version;
+            const [maj, min, patch] = mirrored.split('.').map(Number);
+            const [mMaj, mMin, mPatch] = microsoft.split('.').map(Number);
+            console.log(`${MICROSOFT}: ${microsoft}`);
+            if (mMaj !== maj || mMin !== min || mPatch < patch) {
+              console.error(`✗ ${MICROSOFT}: ${microsoft} must be ${maj}.${min}.x with x >= ${patch} (a resubmission bumps the patch)`);
+              process.exit(1);
+            }
 
             let registry;
             try {
