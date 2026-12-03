@@ -10,7 +10,7 @@ The package is the plugin of this repo repackaged for Microsoft 365 Copilot: the
 | `color.png` | 192 x 192, full colour |
 | `outline.png` | 32 x 32, white on transparent |
 | `layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). It sits at the package root: the Developer Portal validator does not resolve a subfolder path. Regenerate it at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
-| `screenshots/` | Store listing images, PNG, a caption in each image: `01-list.png`, `02-edit.png`, `03-export.png`; their raw captures (1366 x 768, Copilot Chat in English, no caption) in `screenshots/raw/` |
+| `screenshots/` | Store listing images, PNG, a caption in each image: `01-list.png`, `02-edit.png`, `03-export.png`; their raw captures (no caption, prod connector, Copilot Chat with the staging connector off) in `screenshots/raw/`: `01-list-clean-source.png` is the source of `01-list.png`, `02-edit-confirm.png` shows the write-confirmation card |
 
 ## Building the package
 
