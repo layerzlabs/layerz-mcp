@@ -6,11 +6,11 @@ The package is the plugin of this repo repackaged for Microsoft 365 Copilot: the
 
 | File | Role |
 |---|---|
-| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server version (checked by the version-check workflow). `referenceId` is a placeholder filled at build time with the production OAuth client registration ID below (kept out of the repository: a long opaque string reads as a credential to directory scanners) |
+| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server's MAJOR.MINOR; the patch may run ahead, one bump per resubmission (1.4.1: second submission, after the validation report of ticket #6030183; checked by the version-check workflow). `referenceId` is a placeholder filled at build time with the production OAuth client registration ID below (kept out of the repository: a long opaque string reads as a credential to directory scanners) |
 | `color.png` | 192 x 192, full colour |
 | `outline.png` | 32 x 32, white on transparent |
 | `layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). It sits at the package root: the Developer Portal validator does not resolve a subfolder path. Regenerate it at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
-| `screenshots/` | Layerz answering in Copilot Chat (store listing images, PNG) |
+| `screenshots/` | Store listing images, PNG, a caption in each image: `01-list.png`, `02-edit.png`, `03-export.png`; their raw captures (1366 x 768, Copilot Chat in English, no caption) in `screenshots/raw/` |
 
 ## Building the package
 
@@ -59,11 +59,11 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
 | Properties | Industries (optional, 2 max) | Professional services; Financial services |
 | Properties | Legal | EULA link `https://layerz.cc/terms` (not the Standard Contract) |
 | Properties | Privacy | `https://layerz.cc/privacy` |
-| Properties | Support | `https://layerz.cc/support` (a URL, not an e-mail address) |
+| Properties | Support | `https://layerz.cc/support` (a URL, not an e-mail address; the public page shows contact@layerz.cc, the answer time and the help links) |
 | Marketplace listing (English) | Summary | Build, edit and export financial models: budgets, forecasts, business plans. |
-| Marketplace listing | Description | the `description.full` of `manifest.json`, then: "Free to start; paid plans (more AI actions, team workspaces) are on layerz.cc." |
+| Marketplace listing | Description | the `description.full` of `manifest.json` (it names Microsoft 365 Copilot in full first, then ends with the Sign up, Get started, Help and Contact support links), then: "Free to start; paid plans (more AI actions, team workspaces) are on layerz.cc." |
 | Marketplace listing | Keywords | financial model, FP&A, budget, forecast, business plan, cash flow, scenario planning, monthly close, three statement model, Excel model |
-| Marketplace listing | Screenshot (1 required) | `screenshots/store-copilot-chat-1366x768.png` |
+| Marketplace listing | Screenshots (captioned, the key features) | `screenshots/01-list.png` (list the models), `screenshots/02-edit.png` (change an assumption, confirm the write, before and after), `screenshots/03-export.png` (Excel export link) |
 | Marketplace listing | Website / documentation | `https://layerz.cc`, `https://layerz.cc/docs/mcp/overview` |
 | Availability | Schedule | As soon as possible (cannot be changed after the first publish) |
 | Notes for certification | Text | the certification notes below, plus the test account (through this field only, never in this repository) |
