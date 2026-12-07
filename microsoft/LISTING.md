@@ -6,11 +6,11 @@ The package is the plugin of this repo repackaged for Microsoft 365 Copilot: the
 
 | File | Role |
 |---|---|
-| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server version (checked by the version-check workflow). `referenceId` is a placeholder filled at build time with the production OAuth client registration ID below (kept out of the repository: a long opaque string reads as a credential to directory scanners) |
+| `manifest.json` | App manifest 1.28 (`agentConnectors` + `agentSkills`). Version = the server's MAJOR.MINOR; the patch may run ahead, one bump per resubmission (1.4.1: second submission, after the validation report of ticket #6030183; checked by the version-check workflow). `referenceId` is a placeholder filled at build time with the production OAuth client registration ID below (kept out of the repository: a long opaque string reads as a credential to directory scanners) |
 | `color.png` | 192 x 192, full colour |
 | `outline.png` | 32 x 32, white on transparent |
 | `layerz-tools.json` | Snapshot of the server's `tools/list` (29 tools, `title` + `readOnlyHint` on each). It sits at the package root: the Developer Portal validator does not resolve a subfolder path. Regenerate it at each MCP bump from `content/docs/generated/mcp-tools.json` in the app repo |
-| `screenshots/` | Layerz answering in Copilot Chat (store listing images, PNG) |
+| `screenshots/` | Store listing images, PNG, a caption in each image: `01-list.png`, `02-edit.png`, `03-export.png`; their raw captures (no caption, prod connector, Copilot Chat with the staging connector off) in `screenshots/raw/`: `01-list-clean-source.png` is the source of `01-list.png`, `02-edit-confirm.png` shows the write-confirmation card |
 
 ## Building the package
 
@@ -59,11 +59,11 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
 | Properties | Industries (optional, 2 max) | Professional services; Financial services |
 | Properties | Legal | EULA link `https://layerz.cc/terms` (not the Standard Contract) |
 | Properties | Privacy | `https://layerz.cc/privacy` |
-| Properties | Support | `https://layerz.cc/support` (a URL, not an e-mail address) |
+| Properties | Support | `https://layerz.cc/support` (a URL, not an e-mail address; the public page shows contact@layerz.cc, the answer time and the help links) |
 | Marketplace listing (English) | Summary | Build, edit and export financial models: budgets, forecasts, business plans. |
-| Marketplace listing | Description | the `description.full` of `manifest.json`, then: "Free to start; paid plans (more AI actions, team workspaces) are on layerz.cc." |
+| Marketplace listing | Description | the `description.full` of `manifest.json` (it names Microsoft 365 Copilot in full first, then ends with the Sign up, Get started, Help and Contact support links), then: "Free to start; paid plans (more AI actions, team workspaces) are on layerz.cc." |
 | Marketplace listing | Keywords | financial model, FP&A, budget, forecast, business plan, cash flow, scenario planning, monthly close, three statement model, Excel model |
-| Marketplace listing | Screenshot (1 required) | `screenshots/store-copilot-chat-1366x768.png` |
+| Marketplace listing | Screenshots (captioned, the key features) | `screenshots/01-list.png` (list the models), `screenshots/02-edit.png` (change an assumption, confirm the write, before and after), `screenshots/03-export.png` (Excel export link) |
 | Marketplace listing | Website / documentation | `https://layerz.cc`, `https://layerz.cc/docs/mcp/overview` |
 | Availability | Schedule | As soon as possible (cannot be changed after the first publish) |
 | Notes for certification | Text | the certification notes below, plus the test account (through this field only, never in this repository) |
@@ -74,8 +74,8 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
    Expected: Copilot calls `layerz_list_models` and answers with the models of the signed-in account (name, workspace, last edit), most recent first.
 2. **"Build a 3-year SaaS business plan in Layerz: 50 customers at 200 EUR a month, 5% monthly growth, 3 hires in year 1."**
    Expected: Copilot reads the workspace conventions, builds the model in one pass (`layerz_build_from_blueprint`), then returns the link to the model and the year-1 revenue, EBITDA and cash.
-3. **"In my business plan, raise the monthly growth to 7% and tell me how year-2 revenue changes."**
-   Expected: Copilot updates the assumption (`layerz_patch`, after confirmation since it is a write tool), reads the recomputed figures (`layerz_read`) and gives year-2 revenue before and after.
+3. **"In my SaaS business plan, make subscribers grow 7% a month and tell me how year-2 revenue changes."**
+   Expected: Copilot asks to confirm the write, updates the subscriber series (`layerz_patch`), reads the recomputed figures (`layerz_read`) and gives year-2 revenue before and after.
 4. **"Export the business plan to Excel."**
    Expected: Copilot calls `layerz_export` and returns a download link to an .xlsx with live formulas.
 
@@ -83,7 +83,7 @@ Prerequisite: the publisher enrolled in the **Microsoft 365 and Copilot** progra
 
 Installation: add the Layerz agent, then in Copilot Chat select Layerz in the sources and choose Connect. The Layerz sign-in page opens: choose "Continue with e-mail", enter the test account address and the six-character code given below (the code is fixed for this account, no mailbox needed), then select Authorize.
 
-What to try: "List my Layerz models." returns three sample models (a SaaS business plan, a SaaS budget and forecast, a monthly close). "In my SaaS business plan, raise the monthly growth and tell me how year-2 revenue changes." asks to confirm the write, then answers with the figures before and after. "Export the SaaS business plan to Excel." returns a download link.
+What to try: "List my Layerz models." returns three sample models (a SaaS business plan, a SaaS budget and forecast, a monthly close). "In my SaaS business plan, make subscribers grow 7% a month and tell me how year-2 revenue changes." asks to confirm the write, updates the subscriber series, then answers with year-2 revenue before and after. "Export the SaaS business plan to Excel." returns a download link.
 
 Authentication: OAuth 2.0 authorization code with PKCE (S256), confidential client (secret sent in the request body), refresh tokens rotated (90 days), access tokens valid 15 minutes.
 
