@@ -1,9 +1,9 @@
 ---
 name: start
-description: "First steps with Layerz: the first conversation, a workspace with no model yet, \"what can Layerz do\", \"where do I start\", \"import my Excel model\", a fresh connection. Lists the models, offers a template, a few questions or the import of an existing workbook when the account is empty, reads the workspace conventions before the first write, builds a first model in one pass and hands over its link. Use it whenever the Layerz tools are available and no model has been opened yet in the conversation."
+description: "First steps with Layerz, for a first budget, forecast, business plan or cash flow plan: the first conversation, a workspace with no model yet, \"what can Layerz do\", \"where do I start\", \"import my Excel model\", a fresh connection. Lists the models, offers a template, a few questions or the import of an existing workbook when the account is empty, reads the workspace conventions before the first write, builds a first model in one pass and hands over its link. Use it whenever the Layerz tools are available and no model has been opened yet in the conversation."
 license: MIT
 metadata:
-  layerz_version: "1.4.0"
+  layerz_version: "1.5.0"
   generated_by: "layerzlabs/layerz scripts/build-plugin-skills.ts, from the modeling guide"
 ---
 
@@ -26,6 +26,8 @@ First conversation with Layerz, a workspace with no model yet, "what can Layerz 
 4. Build in one pass with the `business-plan` skill: `layerz_build_from_blueprint { apply_if_clean: true }`, then `layerz_read { health: true }`, fix every failing check, then `layerz_set_finance_md` and a `glyph` through the `meta` op of `layerz_patch`.
 5. End with the model's `url` and three lines: what was built, the assumptions taken, what is left to decide.
 
+A question about Layerz itself (plans, AI actions, sharing, connectors, what a feature does): `layerz_help { question }` searches the documentation and its FAQ; neither it nor `layerz_send_feedback` counts as an AI action.
+
 ## Where a preference goes
 
 When the user states a preference, write it where every agent and every teammate will read it, and say where it went:
@@ -38,8 +40,9 @@ Finance judgement (is the plan credible, what to challenge, what a lender looks 
 
 ## References
 
-From the Layerz modeling guide (version 1.4.0; the whole guide: `layerz_get_conventions { include_guide: true }` or the `modeling-guide://reference` resource):
+From the Layerz modeling guide (version 1.5.0; the whole guide: `layerz_get_conventions { include_guide: true }` or the `modeling-guide://reference` resource):
 
 - [1. Session start](references/01-session-start.md)
 - [9. Templates](references/09-templates.md)
 - [12. Rebuilding a workbook](references/12-rebuilding-a-workbook.md)
+- [14. Frequent errors and support](references/14-frequent-errors-and-support.md)

@@ -1,6 +1,6 @@
 # Layerz MCP
 
-**Financial models your AI agent builds and edits: items, formulas, dependencies, branches. Exports to Excel.**
+**Budgets, forecasts, business plans and cash flow plans your AI agent builds and keeps as live financial models. Exports to Excel.**
 
 Layerz is a structured spreadsheet for financial models, ready for AI. This repository is its **plugin**: the hosted MCP server plus five skills that teach an agent how to drive it (first session, business plan, monthly close, scenarios and cash, review and fix). Claude, ChatGPT, Codex, Cursor or any MCP client works on the model structure itself, not on loose cells, so formulas hold when the agent changes an assumption and the model is still there next session.
 
@@ -128,12 +128,13 @@ Two rhythms. The server (tools, conventions, modeling guide, engine messages) is
 | Job | Tools |
 |---|---|
 | Find and read models | `layerz_list_models`, `layerz_get_model`, `layerz_read`, `layerz_dependencies`, `layerz_validate_model` |
-| Build and edit | `layerz_create_model`, `layerz_build_from_blueprint`, `layerz_list_templates`, `layerz_patch`, `layerz_match_items` |
+| Build and edit | `layerz_create_model`, `layerz_build_from_blueprint`, `layerz_list_templates`, `layerz_patch` |
 | Conventions | `layerz_get_conventions`, `layerz_set_finance_md`, `layerz_set_custom_instructions` |
-| Scenarios and actuals | `layerz_update_branch`, `layerz_delete_branch`, `layerz_import_branch`, `layerz_list_transactions` |
+| Scenarios and actuals | `layerz_update_branch` (create, update, delete), `layerz_import_branch`, `layerz_list_transactions` |
 | Import files and sources | `layerz_create_upload_url`, `layerz_parse_file`, `layerz_list_integrations`, `layerz_manage_integration`, `layerz_list_mappings`, `layerz_manage_mapping`, `layerz_external_ref` |
 | Versions | `layerz_history`, `layerz_diff`, `layerz_manage_version` |
 | Share and export | `layerz_share_model`, `layerz_export` |
+| Help and feedback | `layerz_help`, `layerz_send_feedback` |
 
 The server also exposes reference resources the agent reads on its own: `modeling-guide://reference` (session workflow, modeling patterns, validated patch examples), `formula-spec://reference` (the formula language) and `format-spec://reference` (number formats).
 

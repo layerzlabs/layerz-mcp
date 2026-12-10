@@ -1,6 +1,6 @@
 # 5. Lists (per-element series)
 
-> Section 5 of the Layerz modeling guide, version 1.4.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
+> Section 5 of the Layerz modeling guide, version 1.5.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
 
 Three concepts:
 
@@ -45,6 +45,11 @@ series on every item bound to the list.
 - **Chart list rendering**: `list_mode: "split"` (default) explodes EVERY
   list-backed source into one series per element; `"total"` plots each item's
   aggregate as one series.
+- **Football field (valuation range)**: a bar chart with `bar_layout: "range"`,
+  `bar_orientation: "horizontal"` and `series: [low, high]`, two lines on the
+  list of methods (one value per method, constant), plus `reference` = the
+  value retained: one bar per method from its low to its high value, a dashed
+  rule at the value retained, the same chart in the Excel export.
 - **List total row**: `list_total: true` shows the aggregate row's values; the
   aggregate is still computed and referenceable when it is off.
 - **Subscript syntax**: `Item[\`key\`]` slices a list-dimensioned item by an

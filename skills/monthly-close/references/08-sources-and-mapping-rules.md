@@ -1,11 +1,16 @@
 # 8. Sources and mapping rules
 
-> Section 8 of the Layerz modeling guide, version 1.4.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
+> Section 8 of the Layerz modeling guide, version 1.5.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
 
 `layerz_list_integrations` lists every data source (API connectors and file
 imports, plus linked external models with `include_external_refs`). Lines of
 other models link through `layerz_external_ref { op: "link" }`, one per call or
-up to 200 in `links` (one version for the batch).
+up to 200 in `links` (one version for the batch). A link reads the source's
+base, or with `branches: { reads, writes }` the source branches `reads`
+stacked on its base, shown on the branches here `writes` (a new link takes
+those of the lines already linked to that model): a detail model's actuals
+reach a summary's actuals without a flag line. Change them with
+`layerz_external_ref { op: "refresh", source_model_id, branches }`.
 `layerz_list_transactions` shows each staged row with its routing: mapping is
 the only routing path (no fuzzy match), so a row with no matching rule is
 `unmapped` and its cost is masked.
