@@ -1,6 +1,6 @@
 {
   "name": "layerz",
-  "displayName": "Layerz",
+  "displayName": "Layerz: Financial Models",
   "version": "1.5.0",
   "description": "Budgets, forecasts, business plans and cash flow plans your agent builds and keeps as live financial models: items, formulas, dependencies, scenarios. Five skills (first session, business plan, monthly close, scenarios and cash, review and fix) on top of the hosted Layerz MCP server. Versioned, exported to standard Excel with live formulas.",
   "author": { "name": "Layerz", "email": "contact@layerz.cc", "url": "https://layerz.cc" },
