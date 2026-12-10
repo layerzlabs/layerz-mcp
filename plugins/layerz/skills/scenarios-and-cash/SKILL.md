@@ -1,6 +1,6 @@
 ---
 name: scenarios-and-cash
-description: "Scenarios and cash flow in Layerz, for a budget, a forecast or a business plan: a base, upside and downside case, a fundraise or a delayed hire, runway, a cash-flow forecast, \"what if\", switching between actuals and forecast at the cutover. Creates scenario branches, writes scenario values without touching the base, reads branch versus base, and builds the cash balance and the runway the right way."
+description: "Scenarios and cash flow in Layerz, for a budget, a forecast or a business plan: a base, upside and downside case, a fundraise or a delayed hire, runway, a cash-flow forecast, a 13-week cash forecast by week, \"what if\", switching between actuals and forecast at the cutover. Creates scenario branches, writes scenario values without touching the base, reads branch versus base, and builds the cash balance and the runway the right way."
 license: MIT
 metadata:
   layerz_version: "1.5.0"
@@ -13,7 +13,7 @@ metadata:
 
 ## When this applies
 
-Scenarios (base, upside, downside, a fundraise, a hire delayed), runway, a cash-flow forecast, "what if", actuals versus forecast.
+Scenarios (base, upside, downside, a fundraise, a hire delayed), runway, a cash-flow forecast, a 13-week cash forecast by week, "what if", actuals versus forecast.
 
 ## Sequence
 
