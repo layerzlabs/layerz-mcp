@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "layerzlabs",
-  "description": "Plugins by Layerz: financial models your agent builds and edits.",
+  "description": "Plugins by Layerz: financial models, budgets and forecasts your agent builds and edits.",
   "owner": {
     "name": "Layerz",
     "email": "contact@layerz.cc",
@@ -11,7 +11,7 @@
     {
       "name": "layerz",
       "source": "./plugins/layerz",
-      "description": "The hosted Layerz MCP server plus five skills: first session, business plan, monthly close, scenarios and cash, review and fix.",
+      "description": "Budgets, forecasts, business plans and cash flow plans as live financial models: the hosted Layerz MCP server plus five skills (first session, business plan, monthly close, scenarios and cash, review and fix).",
       "category": "productivity",
       "homepage": "https://layerz.cc/for-agents"
     }

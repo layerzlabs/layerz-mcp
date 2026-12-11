@@ -1,7 +1,7 @@
 {
   "name": "layerz",
-  "version": "1.4.0",
-  "description": "Financial models your agent builds and edits: items, formulas, dependencies, branches. Five skills (first session, business plan, monthly close, scenarios and cash, review and fix) on top of the hosted Layerz MCP server. Versioned, exported to standard Excel with live formulas.",
+  "version": "1.5.0",
+  "description": "Budgets, forecasts, business plans and cash flow plans your agent builds and keeps as live financial models: items, formulas, dependencies, scenarios. Five skills (first session, business plan, monthly close, scenarios and cash, review and fix) on top of the hosted Layerz MCP server. Versioned, exported to standard Excel with live formulas.",
   "author": {
     "name": "Layerz",
     "email": "contact@layerz.cc"
@@ -12,11 +12,14 @@
   "keywords": [
     "finance",
     "financial-modeling",
+    "financial-model",
     "excel",
     "fpa",
     "spreadsheet",
     "budget",
     "forecast",
+    "business-plan",
+    "cash-flow",
     "cfo"
   ],
   "logo": "assets/logo.png",

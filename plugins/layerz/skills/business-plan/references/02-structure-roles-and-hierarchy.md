@@ -1,6 +1,6 @@
 # 2. Structure: roles and hierarchy
 
-> Section 2 of the Layerz modeling guide, version 1.4.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
+> Section 2 of the Layerz modeling guide, version 1.5.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
 
 Roles: `section` (structural grouping, no value), `assumption` (typed input),
 `formula` (expression, or an aggregator summing its children when it has no
@@ -38,5 +38,5 @@ opening + flows), `dashboard` (container of `chart` / `kpi` / `mini_table`).
   headcount copied by a formula is not summed over the year. A stock times a
   rate or a price (headcount × salary, debt × rate) is a flow and sums. Set
   `aggregation` only to override: `stock` for a level built from a rate
-  (MRR = clients × price), `average` for a rate, `first` for an opening
-  read on the first month (opening cash in a yearly cash-flow table).
+  (MRR = clients × price), `average` for a rate. A stock is read at its closing;
+  an opening is the opening row of a `balance`.

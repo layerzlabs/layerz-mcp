@@ -1,6 +1,6 @@
 # 1. Session start
 
-> Section 1 of the Layerz modeling guide, version 1.4.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
+> Section 1 of the Layerz modeling guide, version 1.5.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
 
 1. **Conventions first.** `layerz_get_conventions({ model_id })` returns the
    conventions of the model's workspace (the standing preferences its members
@@ -39,5 +39,11 @@
 6. **A `notice` is for the user.** A tool result can carry a `notice`
    (the AI actions of the billing cycle nearing the plan's cap). Relay it to
    the user in one sentence, once, and carry on with the task. Past the cap,
-   the tools answer `QUOTA_EXCEEDED` with the reset date and the link to
-   pass on.
+   the tools answer `QUOTA_EXCEEDED` with a message written for the user:
+   pass it on as it stands, checkout link included, and stop calling the
+   tools until the user has answered.
+7. **An export is already verified.** `layerz_export` recalculates every
+   cell of the workbook against the model before it delivers the file and
+   refuses a file that differs (`EXPORT_INTEGRITY`). Hand the
+   `download_url` over; uploading the file back to read it sheet by sheet
+   spends AI actions on a check that is already done.

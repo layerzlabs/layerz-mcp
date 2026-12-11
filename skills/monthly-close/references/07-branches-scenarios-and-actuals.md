@@ -1,6 +1,6 @@
 # 7. Branches, scenarios and actuals
 
-> Section 7 of the Layerz modeling guide, version 1.4.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
+> Section 7 of the Layerz modeling guide, version 1.5.0, copied verbatim by `scripts/build-plugin-skills.ts`. The formula language is `formula-spec://reference` (inline: `layerz_get_conventions { include_formula_spec: true }`).
 
 A branch is a scenario coordinate: the model reads as `base ⊕ branch`.
 
@@ -60,5 +60,5 @@ A branch is a scenario coordinate: the model reads as `base ⊕ branch`.
   `vv`, the branch minus the base, follow it).
 - **Default branch on open**: `meta.default_branch` (and a dashboard's
   `default_branch`) sets the branch checked out when the model opens.
-- `layerz_delete_branch` removes the branch, its rows and the data sources
-  that fed only that branch.
+- `layerz_update_branch { op: "delete", dataset_id }` removes the branch,
+  its rows and the data sources that fed only that branch.
