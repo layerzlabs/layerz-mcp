@@ -1,0 +1,38 @@
+name: publish to the MCP registry
+# Publishes a version of `io.github.layerzlabs/layerz` to the official MCP registry.
+# The registry grants an organization namespace to a workflow of that organization
+# (GitHub OIDC), so no personal token is involved. The manifest is `server.json` of
+# the Layerz code repo, passed as the input: this repo keeps no copy of it.
+#
+#   gh workflow run publish-registry.yml -R layerzlabs/layerz-mcp -f server_json="$(cat server.json)"
+on:
+  workflow_dispatch:
+    inputs:
+      server_json:
+        description: Content of server.json (the registry manifest)
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write the manifest
+        env:
+          SERVER_JSON: ${{ inputs.server_json }}
+        run: |
+          printf '%s' "$SERVER_JSON" > server.json
+          test "$(jq -r .name server.json)" = "io.github.layerzlabs/layerz"
+          jq -r '"\(.name) \(.version)"' server.json
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Publish
+        run: |
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
